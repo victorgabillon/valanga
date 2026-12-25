@@ -1,0 +1,29 @@
+# Working in Valanga
+
+Valanga defines small, dependency-free game protocols and shared types.
+Before extending a protocol, identify a concrete producer and consumer.
+Keep game rules, tree storage and tensor machinery in their respective packages.
+
+- Trace the public [state](src/valanga/game.py), [dynamics](src/valanga/dynamics.py)
+  or [checkpoint](src/valanga/checkpoints.py) contract. Check the narrowest
+  existing protocol that can express the caller's requirement.
+- A new method on a structural protocol affects every implementation. Show
+  one supported caller and one use that must still fail. Check bounds,
+  variance, state/transition relationships and undo-token identity as relevant.
+- Update the [positive](tests/typing/protocols.py) and
+  [negative](tests/typing/invalid.py) examples together. The `typecheck` Tox
+  environment runs both mypy and Pyright and checks expected failures.
+  Keep diagnostic markers meaningful.
+- Test [runtime annotations](tests/test_runtime_annotations.py) when changing
+  imports or deferred annotations. Type-check success alone cannot establish
+  runtime import safety.
+
+## Review and validation
+
+Use the [Tox environments](pyproject.toml) and [CI](.github/workflows/ci.yaml)
+for runtime, lint and dual-checker validation. Identify whether evidence covers
+this source tree or an installed wheel; structural typing does not verify game
+rules or checkpoint contents. Keep public imports safe for annotation readers.
+Preserve scientific provenance and frozen consumers when changing a contract.
+Prefer a smaller protocol over speculative compatibility layers; retire obsolete
+contracts only after identifying their callers and retained scientific inputs.
