@@ -1,5 +1,7 @@
 # valanga
 
+[Documentation](index.rst) · [Build and contribute](docs/README.md)
+
 ![Python 3.14](https://img.shields.io/badge/python-3.14-blue?logo=python)
 [![Tests](https://github.com/victorgabillon/valanga/actions/workflows/ci.yaml/badge.svg?label=tests)](https://github.com/victorgabillon/valanga/actions/workflows/ci.yaml)
 [![License: GPL v3](https://img.shields.io/github/license/victorgabillon/valanga)](LICENSE)
