@@ -13,8 +13,14 @@ from valanga import (
 )
 from valanga.checkpoints import (
     CheckpointStateSummary as ModuleCheckpointStateSummary,
+)
+from valanga.checkpoints import (
     IncrementalStateCheckpointCodec as ModuleIncrementalStateCheckpointCodec,
+)
+from valanga.checkpoints import (
     StateCheckpointCodec as ModuleStateCheckpointCodec,
+)
+from valanga.checkpoints import (
     StateCheckpointSummaryCodec as ModuleStateCheckpointSummaryCodec,
 )
 from valanga.checkpoints import StateFromTagResolver as ModuleStateFromTagResolver
@@ -37,8 +43,8 @@ class FakeStateCodec(StateCheckpointCodec[FakeState]):
 
     def load_state_ref(self, payload: object) -> FakeState:
         """Reconstruct the state from its structured payload."""
-        data = cast(dict[str, object], payload)
-        return FakeState(x=cast(int, data["x"]), y=cast(str, data["y"]))
+        data = cast("dict[str, object]", payload)
+        return FakeState(x=cast("int", data["x"]), y=cast("str", data["y"]))
 
 
 class FakeStateSummaryCodec(StateCheckpointSummaryCodec[FakeState]):
@@ -60,7 +66,7 @@ class FakeIncrementalCodec(
 
     def load_anchor_ref(self, payload: dict[str, object]) -> FakeState:
         """Restore an anchor payload."""
-        return FakeState(x=cast(int, payload["x"]), y=cast(str, payload["y"]))
+        return FakeState(x=cast("int", payload["x"]), y=cast("str", payload["y"]))
 
     def dump_delta_from_parent(
         self,

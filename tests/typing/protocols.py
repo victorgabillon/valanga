@@ -1,7 +1,7 @@
 """Static public-API contracts checked by both mypy and Pyright."""
 
-from collections.abc import Hashable
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from valanga import (
     BranchKeyGeneratorP,
@@ -15,6 +15,9 @@ from valanga import (
 from valanga.game import State
 from valanga.policy import BranchSelector
 from valanga.represention_for_evaluation import ContentRepresentation
+
+if TYPE_CHECKING:
+    from collections.abc import Hashable
 
 
 @dataclass(frozen=True)
@@ -33,7 +36,7 @@ class Position:
 
 
 def key_covariance(keys: BranchKeyGeneratorP[str]) -> BranchKeyGeneratorP[Hashable]:
-    """A string key generator can be used by a generic hashable-key consumer."""
+    """Accept string keys through the generic hashable-key interface."""
     return keys
 
 
@@ -43,14 +46,14 @@ def role_covariance(state: HasTurn[Color]) -> HasTurn[Hashable]:
 
 
 def turn_state_covariance(state: TurnState[Color]) -> TurnState[Hashable]:
-    """The combined state/turn protocol retains the same covariance."""
+    """Retain covariance in the combined state/turn protocol."""
     return state
 
 
 def selector_contravariance(
     selector: BranchSelector[State],
 ) -> BranchSelector[Position]:
-    """A selector accepting any State also accepts a concrete Position."""
+    """Accept a concrete Position with a selector for any State."""
     return selector
 
 
@@ -64,7 +67,7 @@ def representation_variance(
 def representation_defaults(
     representation: ContentRepresentation[State, object],
 ) -> ContentRepresentation:
-    """An unspecialized representation uses precise State/object defaults."""
+    """Use precise State/object defaults for an unspecialized representation."""
     return representation
 
 
@@ -76,7 +79,7 @@ def transition_state_relationship(
 
 
 def undo_relationship(dynamics: ReversibleDynamics[Position, int]) -> Position:
-    """An undo token returned by push is accepted by the same adapter's pop."""
+    """Accept a push token in the same adapter's pop."""
     token = dynamics.push("action")
     dynamics.pop(token)
     return dynamics.state
