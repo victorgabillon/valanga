@@ -158,3 +158,10 @@ See [GitHub Releases](https://github.com/victorgabillon/valanga/releases) for
 versioned compatibility notes, including the Python 3.14 generic contracts.
 
 Licensed under [GPL-3.0](https://github.com/victorgabillon/valanga/blob/main/LICENSE).
+
+## Independent native Rust
+
+The `rust/` crate is an unpublished native 0.1.0 implementation requiring Rust
+1.99+, independent of Python and neural libraries. Python packaging is unchanged.
+See [native Rust setup and supported scope](docs/native_rust.md) for sibling-checkout
+build instructions, focused checks and the shared behavioral specification.
