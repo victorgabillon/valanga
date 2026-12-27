@@ -16,10 +16,11 @@ the final tie break; string-action compatibility uses lexical ordering.
 
 Native states/actions do not require `Clone`, `Send`, serialization, Python types
 or tensor types. The first producer is Atomheart integer reduction; the first
-consumer is Anemone single-agent max. `Status<Player, Outcome>` does not itself
-promise multiplayer search support. Transition deltas, reversible cursors,
-feature representations and checkpoint codecs remain unsupported until a concrete
-native consumer justifies their contracts.
+consumer is Anemone single-agent max. Native Nim and Anemone minimax now use typed
+players and outcomes. `Status<Player, Outcome>` does not itself promise arbitrary
+multiplayer search support. Transition deltas, reversible cursors and feature
+representations remain unsupported until a concrete native consumer justifies
+their contracts. Settled recovery uses the separate optional codec below.
 
 `Score` is finite binary64 and normalizes signed zero. `Value` distinguishes
 estimate, terminal and forced certainty. Max comparison orders score first and
@@ -40,3 +41,12 @@ of constructor API identity.
 The compile-fail doctest rejects a non-game; Atomheart and Anemone's non-Clone test
 states are positive native consumers. Existing Python structural contracts are
 unchanged. Keep one specification here and link it from consumers; do not copy it.
+
+## Optional native recovery codec
+
+`StateCodec` is separate from `Game`. Atomheart's two reference games supply its
+canonical state, exact-key and action encodings; Anemone snapshot/restore consumes
+them. A stable codec ID identifies the rules, identity meaning and action order.
+Changes to any of those meanings require a new ID. Decoders reject malformed
+input. Game implementers who do not need recovery have no new required methods.
+Search topology, values, evidence and evaluator profiles remain Anemone's concern.

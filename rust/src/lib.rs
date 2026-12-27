@@ -106,6 +106,20 @@ impl Value {
     }
 }
 
+/// Opt-in, versioned game encoding for native recovery, separate from `Game`.
+///
+/// The ID identifies rules, exact-key meaning and ordered action encoding. Change
+/// it whenever those meanings change. Encodings must be canonical and stable;
+/// decoding must reject malformed bytes. Search owns topology and value records.
+pub trait StateCodec: Game {
+    type DecodeError;
+    fn codec_id(&self) -> &'static str;
+    fn encode_state(&self, state: &Self::State) -> Vec<u8>;
+    fn decode_state(&self, bytes: &[u8]) -> Result<Self::State, Self::DecodeError>;
+    fn encode_identity(&self, key: &Self::Key) -> Vec<u8>;
+    fn encode_action(&self, action: &Self::Action) -> Vec<u8>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
