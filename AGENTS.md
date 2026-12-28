@@ -7,6 +7,11 @@ Keep game rules, tree storage and tensor machinery in their respective packages.
 - Trace the public [state](src/valanga/game.py), [dynamics](src/valanga/dynamics.py)
   or [checkpoint](src/valanga/checkpoints.py) contract. Check the narrowest
   existing protocol that can express the caller's requirement.
+  Put optional capabilities on small protocols rather than burden every game:
+  `ReversibleDynamics` keeps undo-token relationships separate from `Dynamics`.
+  In [native contracts](rust/src/lib.rs), `Status::Active` and `Status::Terminal`
+  are alternatives and `Score::new` rejects nonfinite values. Preserve those
+  construction guarantees rather than making consumers repeat validation.
 - A new method on a structural protocol affects every implementation. Show
   one supported caller and one use that must still fail. Check bounds,
   variance, state/transition relationships and undo-token identity as relevant.
