@@ -28,6 +28,8 @@ include_patterns = [
     "specs/game-core-v1.md",
     "index.rst",
     "docs/getting_started.md",
+    "docs/your_game.md",
+    "docs/checkpoints.md",
     "docs/concepts.md",
     "docs/api.rst",
     "docs/ecosystem.md",
@@ -36,15 +38,43 @@ include_patterns = [
 ]
 exclude_patterns = ["**/_build/**", "**/.tox/**", "**/.venv/**"]
 myst_heading_anchors = 4
-html_theme = "sphinx_rtd_theme"
+html_theme = "furo"
+html_static_path = ["_static"]
+html_css_files = ["valanga.css"]
+html_js_files = ["copy-code.js"]
+html_favicon = "_static/brand/Valanga.svg"
+pygments_style = "friendly"
+pygments_dark_style = "monokai"
 html_title = f"{project} {release}"
 html_show_copyright = False
-html_theme_options = {"navigation_depth": 3}
+html_theme_options = {
+    "light_logo": "brand/Valanga-horizontal.svg",
+    "dark_logo": "brand/Valanga-dark.svg",
+    "sidebar_hide_name": True,
+    "light_css_variables": {
+        "color-brand-primary": "#0C73A2",
+        "color-brand-content": "#08658F",
+        "color-background-primary": "#FFFFFF",
+        "color-background-secondary": "#F7F8FA",
+        "color-foreground-primary": "#24292F",
+        "color-foreground-secondary": "#57606A",
+        "color-background-border": "#DDE1E6",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#42B6E9",
+        "color-brand-content": "#70C9EF",
+        "color-background-primary": "#181A1D",
+        "color-background-secondary": "#222529",
+        "color-foreground-primary": "#ECEFF2",
+        "color-foreground-secondary": "#BFC6CE",
+        "color-background-border": "#3D444D",
+    },
+}
 
 source_revision = (
     os.environ.get("READTHEDOCS_GIT_COMMIT_HASH")
     or os.environ.get("GITHUB_SHA")
-    or "d67b09fe7ac4f888afe13a860678321051e96a4c"
+    or "main"
 )
 extlinks = {
     "source": (
