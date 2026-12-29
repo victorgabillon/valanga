@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "owner": "valanga",
+  "features": [
+    {
+      "id": "game-contract",
+      "python": "supported",
+      "rust": "supported",
+      "owner": "valanga",
+      "reason": "Idiomatic structural protocols and associated Game types implement the same coherent game boundary.",
+      "follow_up": "Pair new methods with a concrete Atomheart producer and Anemone consumer.",
+      "domain": "Immutable state, exact identity, ordered actions; hashes alone never establish equality.",
+      "numerical": "No numeric state bound at the protocol level.",
+      "evidence": [
+        "specs/game-core-v1.md",
+        "tests/typing/protocols.py",
+        "tests/typing/invalid.py",
+        "rust/src/lib.rs"
+      ]
+    },
+    {
+      "id": "roles-outcomes",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "valanga",
+      "reason": "Native Status associates arbitrary player/outcome types; search support is separately owned by Anemone.",
+      "follow_up": "Decide search support before adding multiplayer consumers.",
+      "domain": "Solo and two-player contracts; no implied arbitrary multiplayer search.",
+      "numerical": "Enums and exact roles; no score tolerance.",
+      "evidence": [
+        "tests/test_game_roles.py",
+        "tests/test_over_event.py",
+        "rust/src/lib.rs"
+      ]
+    },
+    {
+      "id": "transition-deltas",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "valanga",
+      "reason": "Rust Transition owns only its successor; optional Python info and modifications have no native consumer yet.",
+      "follow_up": "Add native deltas only for an identified consumer.",
+      "domain": "Immutable transitions; Python metadata is not a native wire contract.",
+      "numerical": "Exact state semantics.",
+      "evidence": [
+        "tests/test_dynamics_protocols.py",
+        "rust/src/lib.rs"
+      ]
+    },
+    {
+      "id": "reversible-dynamics",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "valanga",
+      "reason": "Python undo-token protocol is optional; current native games use immutable transitions.",
+      "follow_up": "Owner Valanga revisits only when a native reversible consumer is approved.",
+      "domain": "Push/pop token belongs to its concrete dynamics instance.",
+      "numerical": "Exact restoration, not approximate rollback.",
+      "evidence": [
+        "tests/test_dynamics_protocols.py",
+        "tests/typing/protocols.py",
+        "src/valanga/reversible_dynamics.py"
+      ]
+    },
+    {
+      "id": "scalar-certainty",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "valanga",
+      "reason": "Shared estimate/terminal/forced meaning; native finite Score rejects nonfinite inputs and normalizes signed zero while Python Value is an unconstrained carrier.",
+      "follow_up": "Retain the explicit constructor difference; paired search comparators own accepted prediction behavior.",
+      "domain": "Scalar/certainty only; Python PV/outcome metadata stays with search in native.",
+      "numerical": "Finite binary64 native; no unreviewed NaN or signed-zero equivalence.",
+      "evidence": [
+        "src/valanga/evaluations.py",
+        "rust/src/lib.rs",
+        "specs/game-core-v1.md"
+      ]
+    },
+    {
+      "id": "evaluator-representations",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "valanga",
+      "reason": "Python EvalItem, representation factory and opaque evaluator inputs serve Python consumers; native evaluation request protocol belongs to Anemone.",
+      "follow_up": "Add a shared contract only for an actual game-independent producer/consumer.",
+      "domain": "No mandatory tensor or neural framework; representations remain application-selected.",
+      "numerical": "Numerics belong to the evaluator owner.",
+      "evidence": [
+        "tests/test_representation_factory.py",
+        "tests/test_runtime_annotations.py",
+        "src/valanga/evaluator_types.py"
+      ]
+    },
+    {
+      "id": "policy-protocols",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "valanga",
+      "reason": "Python recommendation/branch policy wrappers are not native game contracts; native selectors live in Anemone.",
+      "follow_up": "Coordinate new policy capability with Anemone rather than copying Python classes.",
+      "domain": "No algorithm promised by this vocabulary.",
+      "numerical": "Ordering and RNG remain consumer contracts.",
+      "evidence": [
+        "src/valanga/policy.py",
+        "tests/test_runtime_annotations.py"
+      ]
+    },
+    {
+      "id": "checkpoint-codecs",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "valanga",
+      "reason": "Python anchor/delta/summary protocols and native StateCodec support their own formats; no cross-backend migration.",
+      "follow_up": "Update codec identity on rule/key/action encoding change and test owning game plus search recovery.",
+      "domain": "Native optional state/key/action codec; Python historical summaries/deltas are not imported.",
+      "numerical": "Exact canonical encodings, malformed payloads refused.",
+      "evidence": [
+        "tests/test_checkpoints.py",
+        "src/valanga/checkpoints.py",
+        "rust/src/lib.rs"
+      ]
+    },
+    {
+      "id": "progress-message",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "valanga",
+      "reason": "PlayerProgressMessage is a Python application message with no native core consumer.",
+      "follow_up": "Keep application transport outside native contracts unless a concrete consumer appears.",
+      "domain": "Progress reporting only; not search state or scientific evidence.",
+      "numerical": "No numeric parity claim.",
+      "evidence": [
+        "src/valanga/progress_messsage.py",
+        "tests/test_runtime_annotations.py"
+      ]
+    }
+  ],
+  "discovery": {
+    "src/valanga/__init__.py": {
+      "surface_sha256": "9535692ee8c1d4c917cc1715f2d5f0e025bc892097a698088bff2c03cbd51921",
+      "features": [
+        "game-contract",
+        "roles-outcomes",
+        "transition-deltas",
+        "reversible-dynamics",
+        "scalar-certainty",
+        "evaluator-representations",
+        "policy-protocols",
+        "checkpoint-codecs",
+        "progress-message"
+      ]
+    },
+    "src/valanga/checkpoints.py": {
+      "surface_sha256": "88b6cc111efbd4b60e564278fb912293840d2a588866784891c635b0496f1687",
+      "features": [
+        "checkpoint-codecs"
+      ]
+    },
+    "src/valanga/dynamics.py": {
+      "surface_sha256": "d0e1c6703baa9b3c871fdccdbf906ee89cf9b44d151ff5de4035940928a5b68e",
+      "features": [
+        "transition-deltas"
+      ]
+    },
+    "src/valanga/evaluations.py": {
+      "surface_sha256": "831c96961b94555a13874a0c6a184af7439918b53adb706058af3433ade8d78b",
+      "features": [
+        "scalar-certainty"
+      ]
+    },
+    "src/valanga/evaluator_types.py": {
+      "surface_sha256": "d33b81ccee2498f6e59cf3541fb9ad591a9f3a57593a51bddccfb1af912a3661",
+      "features": [
+        "evaluator-representations"
+      ]
+    },
+    "src/valanga/game.py": {
+      "surface_sha256": "b4464c19b24f0435d32721c12eb7fcf59a71da3d05031da5edf0c3cc8099c508",
+      "features": [
+        "game-contract"
+      ]
+    },
+    "src/valanga/over_event.py": {
+      "surface_sha256": "5ba891c3c3c80b27850bc668db05c6f3fb167623f0a8d768a8b0e06c3b108227",
+      "features": [
+        "roles-outcomes"
+      ]
+    },
+    "src/valanga/policy.py": {
+      "surface_sha256": "b9ad97c12f92b716d5244b06a16ee49a47d7868175979e0d7b5a8aa23d7e9a02",
+      "features": [
+        "policy-protocols"
+      ]
+    },
+    "src/valanga/progress_messsage.py": {
+      "surface_sha256": "febcb44734047b39b76ad164d15734da64654f018b3dd1713f24f81d62626376",
+      "features": [
+        "progress-message"
+      ]
+    },
+    "src/valanga/representation_factory.py": {
+      "surface_sha256": "977927be2948943ed98b32443f08ff85de8dc92831158411ee57b9d63a446a88",
+      "features": [
+        "evaluator-representations"
+      ]
+    },
+    "src/valanga/represention_for_evaluation.py": {
+      "surface_sha256": "f75606ba9deb3c6463ba66b368e0f02dc4c1bb1d678af237e1eb45b67e393862",
+      "features": [
+        "evaluator-representations"
+      ]
+    },
+    "src/valanga/reversible_dynamics.py": {
+      "surface_sha256": "5be80d6bdfb40eccd6020c45a57a2404f7a1b9f6cdfb49ba8aaaa270c8e9e007",
+      "features": [
+        "reversible-dynamics"
+      ]
+    },
+    "rust/src/lib.rs": {
+      "surface_sha256": "d0f5d52b6a1b3afb10c58e10e23da9f4be2ac67b6cd9c631ab73cfb7b1830f97",
+      "features": [
+        "game-contract",
+        "roles-outcomes",
+        "transition-deltas",
+        "scalar-certainty",
+        "checkpoint-codecs"
+      ]
+    }
+  }
+}

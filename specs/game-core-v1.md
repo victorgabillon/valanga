@@ -44,9 +44,13 @@ unchanged. Keep one specification here and link it from consumers; do not copy i
 
 ## Optional native recovery codec
 
-`StateCodec` is separate from `Game`. Atomheart's two reference games supply its
+`StateCodec` is separate from `Game`. Atomheart's Integer, Nim and Morpion games supply its
 canonical state, exact-key and action encodings; Anemone snapshot/restore consumes
 them. A stable codec ID identifies the rules, identity meaning and action order.
 Changes to any of those meanings require a new ID. Decoders reject malformed
 input. Game implementers who do not need recovery have no new required methods.
 Search topology, values, evidence and evaluator profiles remain Anemone's concern.
+
+The authoritative maintained support inventory is [capabilities.json](capabilities.json).
+See [contributor guidance](../CONTRIBUTING.md) for paired checks and source/dependency
+evidence boundaries.
